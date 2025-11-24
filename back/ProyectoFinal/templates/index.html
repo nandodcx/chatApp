@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Usuarios</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f0f2f5;
+        }
+        header {
+            background: #4A66F0;
+            padding: 20px;
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            font-weight: bold;
+        }
+        #search {
+            width: 80%;
+            margin: 20px auto;
+            padding: 12px;
+            display: block;
+            font-size: 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.15);
+            transition: transform .2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .nombre {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .email {
+            color: #444;
+            margin-bottom: 5px;
+        }
+        .fecha {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<header>Dashboard de Usuarios</header>
+
+<input type="text" id="search" placeholder="Buscar por nombre, email, fecha, dominio...">
+
+<div class="grid" id="lista">
+    {% for u in usuarios %}
+    <div class="card">
+        <div class="nombre">{{ u.nombre }}</div>
+        <div class="email">{{ u.email }}</div>
+        <div class="fecha">Registrado: {{ u.fecha_registro }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    const input = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+
+    input.addEventListener("keyup", () => {
+        const q = input.value.toLowerCase();
+
+        cards.forEach(c => {
+            const text = c.textContent.toLowerCase();
+            c.style.display = text.includes(q) ? "block" : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

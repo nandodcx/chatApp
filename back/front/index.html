@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Chat en Tiempo Real</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💬 Sala de Chat Concurrente</h1>
+            <div id="connection-status" class="status disconnected">
+                🔴 Desconectado
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="user-panel card">
+                    <h3>👤 Usuario</h3>
+                    <input type="text" id="username-input" placeholder="Tu nombre de usuario" maxlength="20">
+                    <button id="connect-btn" class="btn-primary">Conectar</button>
+                </div>
+                
+                <div class="rooms-panel card">
+                    <h3>🏠 Salas de Chat</h3>
+                    <div class="room-actions">
+                        <input type="text" id="new-room-input" placeholder="Nombre de nueva sala" maxlength="20">
+                        <button id="create-room-btn" class="btn-secondary">➕ Crear Sala</button>
+                    </div>
+                    <div class="rooms-container">
+                        <ul id="rooms-list">
+                            <li class="room-item active" data-room="general">
+                                <span class="room-icon">#</span>
+                                <span class="room-name">General</span>
+                                <span class="room-count">0</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="users-panel card">
+                    <h3>👥 Usuarios en sala: <span id="user-count">0</span></h3>
+                    <div class="users-container">
+                        <ul id="users-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h3 id="current-room">Sala: General</h3>
+                    <div class="online-indicator">
+                        <span class="dot"></span>
+                        <span id="online-count">0 usuarios</span>
+                    </div>
+                </div>
+                
+                <div class="messages-container">
+                    <div id="welcome-message" class="welcome-message">
+                        <h3>Bienvenido al Chat</h3>
+                        <p>Conéctate y comienza a chatear en tiempo real</p>
+                    </div>
+                    <ul id="messages-list"></ul>
+                </div>
+                
+                <div class="message-input-container">
+                    <input type="text" id="message-input" placeholder="Escribe tu mensaje..." disabled maxlength="500">
+                    <button id="send-btn" class="btn-send" disabled>📤 Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
